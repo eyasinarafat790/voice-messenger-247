@@ -1,0 +1,9 @@
+{
+  "name": "Voice Messenger 247 Demo",
+  "short_name": "Voice247",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#1457d9",
+  "description": "বাংলা ভয়েস থেকে টেক্সট ও অনুবাদের ডেমো"
+}

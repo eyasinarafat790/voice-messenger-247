@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1457d9">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Voice Messenger 247 — Demo</title>
+<style>
+:root{--blue:#1457d9;--bg:#f3f6fc;--ink:#182338;--muted:#718096}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(130deg,#1049bd,#2879f2);color:#fff;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:25px}
+h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#e4edff;font-size:13px}
+main{max-width:620px;margin:-12px auto 30px;padding:0 14px}.card{background:#fff;border-radius:19px;padding:17px;margin:14px 0;box-shadow:0 7px 24px #20365c0d}
+.label{font-size:13px;font-weight:700;margin-bottom:10px;display:block}
+select,textarea{width:100%;border:1px solid #dce4f0;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mic{width:100%;border:0;border-radius:14px;padding:15px;background:var(--blue);color:white;font-size:16px;font-weight:700;margin-top:12px}
+.mic.recording{background:#d83248}.hint{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.secondary{border:1px solid #dce4f0;background:#f8faff;color:#20314d;border-radius:11px;padding:10px 13px;font-weight:650}
+button.primary{border:0;background:#1457d9;color:#fff;border-radius:11px;padding:10px 15px;font-weight:700}
+.result{background:#f5f8ff;border:1px solid #e3ebfb;border-radius:13px;padding:14px;min-height:78px;line-height:1.6;white-space:pre-wrap}
+.status{font-size:12px;color:#65748b;margin-top:9px;min-height:18px}
+.chatbubble{background:#e9f1ff;border-radius:15px 15px 4px 15px;padding:12px;margin:8px 0 0 auto;max-width:92%;white-space:pre-wrap}
+footer{text-align:center;color:#8490a3;font-size:11px;padding:12px 20px 28px}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">🎙️</div><div><h1>Voice Messenger 247</h1><p>বলুন বাংলায়, লিখুন পছন্দের ভাষায়</p></div></div></header>
+<main>
+<section class="card">
+<span class="label">১. কোন ভাষায় লেখা চান?</span>
+<div class="langs">
+<div><span class="small">আপনি বলবেন</span><select id="from"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></div>
+<div><span class="small">লেখা হবে</span><select id="to"><option value="en">English</option><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="fr">Français</option></select></div>
+</div>
+</section>
+<section class="card">
+<span class="label">২. মাইক্রোফোনে কথা বলুন অথবা লিখুন</span>
+<textarea id="source" placeholder="এখানে আপনার কথা লিখুন, অথবা নিচের মাইক্রোফোন চাপুন..."></textarea>
+<button class="mic" id="mic">🎙️ বাংলায় কথা বলুন</button>
+<p class="hint">মাইক্রোফোন ব্যবহারে ব্রাউজারের অনুমতি লাগবে। Chrome-এ HTTPS বা localhost-এ Speech Recognition সবচেয়ে ভালো কাজ করে।</p>
+<div class="actions"><button class="primary" id="translate">অনুবাদ করুন</button><button class="secondary" id="clear">মুছে ফেলুন</button></div>
+<div class="status" id="status" role="status"></div>
+</section>
+<section class="card">
+<span class="label">৩. পাঠানোর আগে অনুবাদ দেখে নিন</span>
+<div class="result" id="result">আপনার অনুবাদ এখানে দেখা যাবে…</div>
+<div class="actions">
+<button class="secondary" id="copy">📋 কপি</button>
+<button class="secondary" id="speak">🔊 শুনুন</button>
+<button class="primary" id="send">➤ Send (ডেমো)</button>
+</div>
+<p class="hint">Send বোতামটি আপাতত শুধু এই ডেমো স্ক্রিনে মেসেজ দেখায়। বাস্তব মেসেজ পাঠাতে পরে ব্যবহারকারীর অ্যাকাউন্ট ও সার্ভার যুক্ত করতে হবে।</p>
+</section>
+<section class="card">
+<span class="label">ডেমো চ্যাট</span>
+<div class="small">আপনার পাঠানো মেসেজ এখানে দেখা যাবে:</div>
+<div id="chat" class="small" style="margin-top:10px">এখনো কোনো মেসেজ পাঠানো হয়নি।</div>
+</section>
+<footer>Voice Messenger 247 · Early Demo · অনুবাদের ফল পাঠানোর আগে যাচাই করে নিন।</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let recognition=null, finalText="";
+const langMap={bn:"bn-BD",en:"en-US",ar:"ar-SA",hi:"hi-IN",ur:"ur-PK",fr:"fr-FR"};
+function setStatus(t){$("status").textContent=t}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+ recognition=new SR(); recognition.continuous=true; recognition.interimResults=true;
+ recognition.onresult=e=>{let interim="",final="";for(let i=e.resultIndex;i<e.results.length;i++){let s=e.results[i][0].transcript;if(e.results[i].isFinal)final+=s;else interim+=s}
+ if(final){finalText+=final+" ";$("source").value=finalText}
+ $("source").placeholder=interim||"আপনার কথা এখানে দেখা যাবে…";
+ };
+ recognition.onerror=e=>{setStatus("ভয়েস নেওয়া যায়নি: "+e.error+". আবার চেষ্টা করুন।");$("mic").classList.remove("recording");$("mic").textContent="🎙️ আবার কথা বলুন"};
+ recognition.onend=()=>{$("mic").classList.remove("recording");$("mic").textContent="🎙️ বাংলায় কথা বলুন"};
+}else{$("mic").disabled=true;$("mic").textContent="এই ব্রাউজারে Voice Input সমর্থিত নয়"}
+$("mic").onclick=()=>{if(!recognition){setStatus("Chrome-এর নতুন সংস্করণে চেষ্টা করুন।");return}
+ if($("mic").classList.contains("recording")){recognition.stop();return}
+ finalText=$("source").value.trim();recognition.lang=langMap[$("from").value]||"bn-BD";
+ try{recognition.start();$("mic").classList.add("recording");$("mic").textContent="⏹️ রেকর্ডিং বন্ধ করুন";setStatus("শুনছি… ধীরে ও পরিষ্কারভাবে বলুন।")}catch(e){setStatus("মাইক্রোফোন চালু করা যায়নি।")}
+};
+$("translate").onclick=async()=>{
+ const q=$("source").value.trim();if(!q){setStatus("আগে কিছু বলুন বা লিখুন।");return}
+ const from=$("from").value,to=$("to").value;
+ if(from===to){$("result").textContent=q;setStatus("একই ভাষা নির্বাচন করা হয়েছে।");return}
+ $("translate").disabled=true;setStatus("অনুবাদ করা হচ্ছে…");
+ try{
+  const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(q)+"&langpair="+encodeURIComponent(from+"|"+to);
+  const r=await fetch(url);if(!r.ok)throw new Error("Translation service unavailable");
+  const data=await r.json();const out=data?.responseData?.translatedText;
+  if(!out)throw new Error("No translation returned");
+  $("result").textContent=out;setStatus("অনুবাদ তৈরি হয়েছে। পাঠানোর আগে দেখে নিন।");
+ }catch(e){$("result").textContent="এই মুহূর্তে অনুবাদ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";setStatus("অনুবাদ সার্ভিস সাময়িকভাবে কাজ করছে না।")}
+ finally{$("translate").disabled=false}
+};
+$("copy").onclick=async()=>{const t=$("result").textContent;if(!t||t.includes("এখানে দেখা যাবে"))return;try{await navigator.clipboard.writeText(t);setStatus("লেখা কপি হয়েছে।")}catch(e){setStatus("কপি করতে পারেনি। লেখার ওপর চাপ দিয়ে সিলেক্ট করুন।")}};
+$("speak").onclick=()=>{const t=$("result").textContent;if(!t||!window.speechSynthesis)return;let u=new SpeechSynthesisUtterance(t);u.lang=langMap[$("to").value]||"en-US";speechSynthesis.cancel();speechSynthesis.speak(u)};
+$("send").onclick=()=>{const t=$("result").textContent;if(!t||t.includes("এখানে দেখা যাবে")){setStatus("আগে অনুবাদ তৈরি করুন।");return}const b=document.createElement("div");b.className="chatbubble";b.textContent=t;$("chat").innerHTML="";$("chat").appendChild(b);setStatus("ডেমো চ্যাটে মেসেজ যোগ হয়েছে। বাস্তবে অন্য কাউকে পাঠানো হয়নি।")};
+$("clear").onclick=()=>{$("source").value="";$("result").textContent="আপনার অনুবাদ এখানে দেখা যাবে…";finalText="";setStatus("")};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
